@@ -12,6 +12,8 @@ html[data-theme="dark"] {
   --bg-rgb: 17, 17, 17;
   --surface: #181818;
   --surface-raised: #212121;
+  /* The centered card in the project carousel, one step brighter than the cards behind it */
+  --surface-spotlight: #242424;
 
   /* Text */
   --text-primary: #ececea;
@@ -76,6 +78,7 @@ html[data-theme="light"] {
   --bg-rgb: 255, 255, 255;
   --surface: #f4f4f4;
   --surface-raised: #eaeaea;
+  --surface-spotlight: #ffffff;
 
   --text-primary: #141626;
   --text-secondary: #383b52;
