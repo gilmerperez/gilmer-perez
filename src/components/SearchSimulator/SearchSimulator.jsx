@@ -330,7 +330,7 @@ function SearchSimulator() {
             type="button"
             aria-pressed={tab.key === activeKey}
             onClick={() => setActiveKey(tab.key)}
-            className={tab.key === activeKey ? `${styles.tab} ${styles.tabActive}` : styles.tab}
+            className={tab.key === activeKey ? `${styles.tab} ${styles.tabActive} glow-wave` : styles.tab}
           >
             {tab.label}
           </button>

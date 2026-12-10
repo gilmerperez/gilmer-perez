@@ -34,7 +34,7 @@ function Platforms() {
 
       <div className={styles.grid}>
         {PLATFORMS.map((platform) => (
-          <div key={platform.name} className={platform.featured ? `${styles.card} ${styles.featured}` : styles.card}>
+          <div key={platform.name} className={platform.featured ? `${styles.card} ${styles.featured} glow-wave` : styles.card}>
             <span className={styles.label}>{platform.label}</span>
             <h3 className={styles.name}>{platform.name}</h3>
             <p className={styles.text}>{platform.text}</p>

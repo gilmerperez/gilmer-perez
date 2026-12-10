@@ -34,12 +34,12 @@
   border-color: var(--border-muted);
 }
 
+/* The active stage also gets the global glow-wave class */
 .stageActive,
 .stageActive:hover {
   color: var(--text-primary);
-  border-color: var(--primary);
   background: rgba(var(--primary-rgb), 0.1);
-  animation: var(--pulse-soft) 4s var(--pulse-timing);
+  border-color: rgba(var(--primary-rgb), 0.35);
 }
 
 .stageNum {

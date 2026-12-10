@@ -30,65 +30,15 @@
   border-color: var(--border-muted);
 }
 
-/* Custom Code is the highlighted card: a soft halo that pulses, plus a band of
-   light that travels around the border (the wave). Both stop under reduced motion. */
-@property --wave-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
+/* Custom Code is the highlighted card. Its pulsing wave glow is the global
+   glow-wave class (globals.css). */
 .featured {
-  position: relative;
   background: var(--surface);
   border-color: rgba(var(--primary-rgb), 0.35);
-  animation: featuredPulse 3.6s ease-in-out infinite;
-}
-
-/* The border ring: a conic gradient with two bright bands, masked down to a 1px
-   ring and spun with --wave-angle. drop-shadow makes the bright bands glow. */
-.featured::before {
-  inset: -1px;
-  padding: 2px;
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  border-radius: inherit;
-  filter: drop-shadow(0 0 8px rgba(var(--primary-rgb), 0.9));
-  animation: featuredWave 5s linear infinite;
-  background: conic-gradient(
-    from var(--wave-angle),
-    rgba(var(--primary-rgb), 0.12),
-    rgba(var(--primary-rgb), 1) 9%,
-    rgba(var(--primary-rgb), 0.12) 22%,
-    rgba(var(--primary-rgb), 0.12) 50%,
-    rgba(var(--primary-rgb), 1) 59%,
-    rgba(var(--primary-rgb), 0.12) 72%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 
 .featured:hover {
   border-color: rgba(var(--primary-rgb), 0.35);
-}
-
-@keyframes featuredWave {
-  to {
-    --wave-angle: 360deg;
-  }
-}
-
-@keyframes featuredPulse {
-  0%,
-  100% {
-    box-shadow: 0 0 16px rgba(var(--primary-rgb), 0.16);
-  }
-
-  50% {
-    box-shadow: 0 0 40px rgba(var(--primary-rgb), 0.42);
-  }
 }
 
 .label {

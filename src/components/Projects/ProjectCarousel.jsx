@@ -318,7 +318,7 @@ function ProjectCarousel({ projects, onOpen, activeButtonRef, syncTo }) {
                 ref={(el) => {
                   slideRefs.current[j] = el;
                 }}
-                className={`${styles.slide} ${isActive ? styles.slideActive : ""}`}
+                className={`${styles.slide} ${isActive ? `${styles.slideActive} glow-wave` : ""}`}
                 style={slideStyle(offset, narrow)}
                 onClickCapture={handleClickCapture}
                 {...(isActive

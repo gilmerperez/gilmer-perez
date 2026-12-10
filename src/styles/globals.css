@@ -440,6 +440,66 @@ html {
 }
 
 /* ==========================================================================
+   Wave glow: a soft halo that pulses, plus two bands of light that travel
+   around the border. Add the global class glow-wave to the active card in a
+   set (Custom Code, the active stage, search card and project). The element
+   needs a border radius. Both animations stop under reduced motion.
+   ========================================================================== */
+@property --wave-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.glow-wave {
+  position: relative;
+  animation: glowPulse 3.6s ease-in-out infinite;
+}
+
+/* The border ring: a conic gradient with two bright bands, masked down to a
+   2px ring and spun with --wave-angle. drop-shadow makes the bright bands glow. */
+.glow-wave::before {
+  inset: -1px;
+  padding: 2px;
+  z-index: 1;
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+  filter: drop-shadow(0 0 8px rgba(var(--primary-rgb), 0.9));
+  animation: glowWave 5s linear infinite;
+  background: conic-gradient(
+    from var(--wave-angle),
+    rgba(var(--primary-rgb), 0.12),
+    rgba(var(--primary-rgb), 1) 9%,
+    rgba(var(--primary-rgb), 0.12) 22%,
+    rgba(var(--primary-rgb), 0.12) 50%,
+    rgba(var(--primary-rgb), 1) 59%,
+    rgba(var(--primary-rgb), 0.12) 72%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+@keyframes glowWave {
+  to {
+    --wave-angle: 360deg;
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 16px rgba(var(--primary-rgb), 0.16);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(var(--primary-rgb), 0.42);
+  }
+}
+
+/* ==========================================================================
    Reduced motion: stop every pulse, lift, reveal, and smooth scroll
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {

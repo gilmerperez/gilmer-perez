@@ -24,7 +24,7 @@ function Process() {
             type="button"
             aria-pressed={i === activeIndex}
             onClick={() => setActiveIndex(i)}
-            className={i === activeIndex ? `${styles.stage} ${styles.stageActive}` : styles.stage}
+            className={i === activeIndex ? `${styles.stage} ${styles.stageActive} glow-wave` : styles.stage}
           >
             <span className={styles.stageNum}>{stage.num}</span>
             <span className={styles.stageLabel}>{stage.label}</span>
