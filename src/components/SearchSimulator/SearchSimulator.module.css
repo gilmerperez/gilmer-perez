@@ -7,28 +7,38 @@
   max-width: var(--content-width);
 }
 
-/* Result type cards, styled like the Process stages. The active one also
-   gets the global glow-wave class. */
+/* Result type cards, matching the Process stages: a small number over a serif
+   label. The active one also gets the global glow-wave class. */
 .tabs {
   gap: 10px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
 }
 
 .tab {
+  gap: 6px;
   display: flex;
-  min-height: 64px;
-  font-size: 18px;
-  padding: 0 20px;
-  font-weight: 600;
-  line-height: 1.2;
+  min-height: 84px;
   text-align: left;
-  align-items: center;
+  padding: 14px 18px;
+  flex-direction: column;
+  justify-content: center;
   color: var(--text-secondary);
-  font-family: var(--font-body);
   border-radius: var(--radius);
   border: 1px solid var(--border-faint);
   transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+.tabNum {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.tabLabel {
+  font-size: 24px;
+  line-height: 1.1;
+  font-family: var(--font-heading);
 }
 
 .tab:hover {

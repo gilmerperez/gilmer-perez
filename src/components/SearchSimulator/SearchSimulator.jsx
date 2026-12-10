@@ -324,7 +324,7 @@ function SearchSimulator() {
 
       {/* Tabs */}
       <div role="group" aria-label="Search result type" className={styles.tabs}>
-        {tabs.map((tab) => (
+        {tabs.map((tab, i) => (
           <button
             key={tab.key}
             type="button"
@@ -332,7 +332,10 @@ function SearchSimulator() {
             onClick={() => setActiveKey(tab.key)}
             className={tab.key === activeKey ? `${styles.tab} ${styles.tabActive} glow-wave` : styles.tab}
           >
-            {tab.label}
+            <span className={styles.tabNum} aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className={styles.tabLabel}>{tab.label}</span>
           </button>
         ))}
       </div>
