@@ -201,15 +201,7 @@ function ProjectCarousel({ projects, onOpen, activeButtonRef, syncTo }) {
 
   // * Hover glide (mouse only). Inside a dead zone half a card wide nothing moves;
   // past it, glide speed grows with the cursor's distance from the center.
-  // Also places the spotlight on the card under the cursor.
   const handlePointerMove = (event) => {
-    const card = event.target.closest?.("[data-card]");
-    if (card) {
-      const box = card.getBoundingClientRect();
-      card.style.setProperty("--spot-x", `${event.clientX - box.left}px`);
-      card.style.setProperty("--spot-y", `${event.clientY - box.top}px`);
-    }
-
     const m = motion.current;
     if (m.drag) {
       dragMove(event);
@@ -326,7 +318,6 @@ function ProjectCarousel({ projects, onOpen, activeButtonRef, syncTo }) {
                 ref={(el) => {
                   slideRefs.current[j] = el;
                 }}
-                data-card=""
                 className={`${styles.slide} ${isActive ? styles.slideActive : ""}`}
                 style={slideStyle(offset, narrow)}
                 onClickCapture={handleClickCapture}
