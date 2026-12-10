@@ -7,15 +7,16 @@
   max-width: var(--content-width);
 }
 
-/* Two-way switch: two serif labels with a dotted blue thumb that slides,
-   with a little overshoot, behind the active one */
+/* Two-way switch: two labels with a dotted blue thumb that slides, with a
+   little overshoot, behind the active one. Squared off with rounded corners
+   to match the cards; the inner corners are the card radius minus the padding. */
 .toggle {
   padding: 5px;
   display: grid;
   position: relative;
   width: fit-content;
   grid-template-columns: 1fr 1fr;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius);
   background: var(--surface-raised);
   border: 1px solid var(--primary);
   animation: var(--pulse-soft) 4s var(--pulse-timing);
@@ -29,7 +30,7 @@
   position: absolute;
   width: calc(50% - 5px);
   background-color: var(--button-bg);
-  border-radius: var(--radius-pill);
+  border-radius: calc(var(--radius) - 5px);
   box-shadow: 0 0 18px rgba(var(--primary-rgb), 0.45);
   /* A fine dot pattern, the same dither texture as the art on the page */
   background-image: radial-gradient(rgba(255, 255, 255, 0.12) 0.8px, transparent 1.2px);
@@ -66,7 +67,7 @@
   padding: 0 24px;
   font-weight: 450;
   font-family: var(--font-body);
-  border-radius: var(--radius-pill);
+  border-radius: calc(var(--radius) - 5px);
   transition: color 0.4s ease;
 }
 
