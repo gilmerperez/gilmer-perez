@@ -53,19 +53,22 @@
 }
 
 /* ==========================================================================
-   The results page mock. Generic on purpose: Arial and neutral greys, no
-   real search engine branding. These colors are local to the mock.
+   The results page mock, laid out like Google's results: Arial, the same
+   sizes and colors, and the same anatomy for each kind of result. The logo
+   is a plain wordmark (no search engine's branding). Colors are local here.
    ========================================================================== */
 .page {
   --serp-text: #202124;
-  --serp-grey: #5f6368;
+  --serp-body: #1f1f1f;
+  --serp-grey: #70757a;
   --serp-snippet: #4d5156;
   --serp-link: #1a0dab;
   --serp-accent: #1a73e8;
   --serp-line: #dadce0;
-  --serp-star: #b06000;
-  --serp-open: #137333;
-  --serp-tint: #e8f0fe;
+  --serp-star: #fbbc04;
+  --serp-open: #188038;
+  --serp-mark: #d3e3fd;
+  --serp-chip: #f1f3f4;
 
   min-width: 0;
   overflow: hidden;
@@ -80,150 +83,211 @@
 
 /* Search bar and tab row */
 .pageTop {
-  gap: 14px;
+  gap: 12px;
   display: flex;
-  padding: 18px 22px 0;
+  padding: 20px 22px 0;
   flex-direction: column;
-  border-bottom: 1px solid var(--serp-line);
+  border-bottom: 1px solid #ebebeb;
 }
 
 .searchRow {
-  gap: 16px;
+  gap: 18px;
   display: flex;
   align-items: center;
 }
 
 .pageLogo {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: -0.5px;
   color: var(--serp-grey);
 }
 
+/* The rounded search box with the clear, voice, image and search icons */
 .searchBox {
-  gap: 10px;
+  gap: 12px;
+  height: 46px;
   min-width: 0;
   display: flex;
   flex: 1 1 auto;
-  padding: 10px 16px;
+  padding: 0 14px 0 20px;
   align-items: center;
-  border-radius: 999px;
-  border: 1px solid var(--serp-line);
-  box-shadow: 0 1px 6px rgba(32, 33, 36, 0.18);
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid transparent;
+  box-shadow: 0 2px 5px 1px rgba(64, 60, 67, 0.16);
 }
 
 .query {
   min-width: 0;
   flex: 1 1 auto;
-  font-size: 15px;
+  font-size: 16px;
   overflow: hidden;
   white-space: nowrap;
   color: var(--serp-text);
   text-overflow: ellipsis;
 }
 
-.pageTabs {
-  gap: 22px;
+.searchIcons {
+  gap: 12px;
   display: flex;
-  font-size: 13px;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.searchDivider {
+  width: 1px;
+  height: 24px;
+  background: var(--serp-line);
+}
+
+.pageTabs {
+  gap: 24px;
+  display: flex;
+  font-size: 14px;
   overflow-x: auto;
-  color: var(--serp-grey);
+  scrollbar-width: none;
+  color: #5f6368;
 }
 
 .pageTab {
-  padding: 0 2px 10px;
+  flex: 0 0 auto;
+  padding: 0 1px 11px;
 }
 
 .pageTabActive {
-  font-weight: 700;
   color: var(--serp-accent);
   border-bottom: 3px solid var(--serp-accent);
 }
 
 .pageBody {
-  gap: 24px;
+  gap: 26px;
   display: flex;
   min-height: 420px;
   flex-direction: column;
-  padding: 20px 22px 26px;
+  padding: 22px 22px 26px;
 }
 
 /* "Your Business" is always ringed in blue glow */
 .highlight {
+  border-radius: 12px;
   outline: 2px solid var(--primary);
   box-shadow: var(--glow-ring);
 }
 
-/* Shared result pieces */
-.result {
-  gap: 6px;
-  padding: 12px;
-  display: flex;
-  border-radius: 10px;
-  flex-direction: column;
+/* Results below yours are faded. Opacity can not go much lower than this while the
+   text still reaches 4.5:1 contrast on white, so the grey text inside is darkened. */
+.faded {
+  opacity: 0.65;
 }
 
-.siteRow {
-  gap: 10px;
-  display: flex;
-  align-items: center;
-}
-
-.favIcon {
-  width: 28px;
-  height: 28px;
-  display: flex;
-  font-size: 14px;
-  font-weight: 700;
-  border-radius: 50%;
-  align-items: center;
-  justify-content: center;
-  background: var(--serp-tint);
-  color: var(--serp-accent);
-}
-
-.favIconSmall {
-  width: 16px;
-  height: 16px;
-  display: flex;
-  font-size: 10px;
-  font-weight: 700;
-  border-radius: 50%;
-  align-items: center;
-  justify-content: center;
-  background: var(--serp-tint);
-  color: var(--serp-accent);
-}
-
-.siteMeta {
-  display: flex;
-  flex-direction: column;
-}
-
-.siteName {
-  font-size: 14px;
+.faded .sourceUrl,
+.faded .snippet,
+.faded .placeLine {
   color: var(--serp-text);
 }
 
-.siteUrl {
+/* ==========================================================================
+   Shared result anatomy: favicon and site, title, rich line, snippet
+   ========================================================================== */
+.result {
+  display: flex;
+  padding: 12px;
+  margin: -12px;
+  flex-direction: column;
+}
+
+.source {
+  gap: 12px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+/* Round frame around a site's icon */
+.favFrame {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid #d2e3fc;
+}
+
+.favLetter {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 4px;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: var(--primary);
+}
+
+.favFrameSmall {
+  width: 18px;
+  height: 18px;
+  border: 0;
+}
+
+.favFrameSmall .favLetter {
+  width: 16px;
+  height: 16px;
+  font-size: 9px;
+  border-radius: 50%;
+}
+
+.favPlain {
+  border-color: var(--serp-line);
+}
+
+.favPlain .favLetter {
+  background: #9aa0a6;
+}
+
+.sourceText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sourceName {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--serp-text);
+}
+
+.sourceUrl {
+  gap: 6px;
+  display: flex;
   font-size: 12px;
+  line-height: 18px;
+  align-items: center;
   color: var(--serp-snippet);
 }
 
-.resultTitle {
+.moreIcon {
+  flex: 0 0 auto;
+}
+
+.title {
   font-size: 20px;
-  line-height: 1.3;
+  line-height: 26px;
+  margin-bottom: 3px;
   color: var(--serp-link);
 }
 
-.resultTitlePlain {
-  font-size: 20px;
-  color: var(--serp-link);
-}
-
-.meta {
-  font-size: 13px;
-  color: var(--serp-snippet);
+/* Rating line from schema markup */
+.rich {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--serp-grey);
 }
 
 .stars {
@@ -233,39 +297,26 @@
 
 .snippet {
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 22px;
   color: var(--serp-snippet);
 }
 
-.snippetPlain {
-  font-size: 14px;
-  color: var(--serp-snippet);
+/* Bold words, as in the real results (the site reset makes b inherit weight) */
+.snippet b,
+.aiText b,
+.aiList b {
+  font-weight: 700;
 }
 
-/* Dimmed results below yours */
-.dimmed {
-  gap: 4px;
-  display: flex;
-  flex-direction: column;
+.snippet b {
+  color: #5f6368;
 }
 
-/* Results below yours are faded. Opacity can not go much lower than this while the
-   text still reaches 4.5:1 contrast on white, so the grey text inside is darkened. */
-.faded {
-  opacity: 0.65;
-}
-
-.faded .siteUrl,
-.faded .snippetPlain,
-.faded .meta {
-  color: var(--serp-text);
-}
-
-/* Organic: sitelinks */
+/* Organic: sitelinks, two columns of links under the result */
 .sitelinks {
-  gap: 12px 24px;
+  gap: 14px 28px;
   display: grid;
-  margin-top: 8px;
+  margin-top: 12px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -276,52 +327,88 @@
 }
 
 .sitelinkTitle {
-  font-size: 16px;
+  font-size: 18px;
+  line-height: 24px;
   color: var(--serp-link);
 }
 
 .sitelinkText {
-  font-size: 13px;
+  font-size: 14px;
+  line-height: 20px;
   color: var(--serp-snippet);
 }
 
+/* Section headings inside the page (People also ask, Places) */
+.blockHeading {
+  gap: 10px;
+  display: flex;
+  font-size: 20px;
+  line-height: 26px;
+  align-items: center;
+  color: var(--serp-text);
+}
+
 /* Organic: People also ask */
-.questions {
-  opacity: 0.65;
+.paa {
   display: flex;
   flex-direction: column;
 }
 
-.questionsTitle {
-  font-size: 18px;
-  padding-bottom: 8px;
-  color: var(--serp-text);
+.blockHeading + .paaRow {
+  margin-top: 12px;
 }
 
-.question {
+.paaRow {
+  gap: 12px;
   display: flex;
-  font-size: 15px;
-  padding: 12px 0;
+  min-height: 48px;
+  font-size: 16px;
+  line-height: 22px;
+  align-items: center;
   justify-content: space-between;
-  border-top: 1px solid var(--serp-line);
-}
-
-.questionLast {
+  color: var(--serp-text);
   border-bottom: 1px solid var(--serp-line);
 }
 
-/* Map Pack */
-.placesTitle {
-  font-size: 20px;
+.feedback {
+  font-size: 12px;
+  margin-top: 8px;
+  align-self: flex-end;
+  color: var(--serp-grey);
+}
+
+/* ==========================================================================
+   Map Pack (Places)
+   ========================================================================== */
+.placesHead {
+  gap: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.filters {
+  gap: 8px;
+  display: flex;
+}
+
+.filter {
+  gap: 4px;
+  height: 32px;
+  display: flex;
+  font-size: 14px;
+  padding: 0 10px 0 14px;
+  align-items: center;
+  border-radius: 8px;
   color: var(--serp-text);
+  border: 1px solid var(--serp-line);
 }
 
 .map {
   width: 100%;
-  height: 190px;
+  height: 170px;
   display: block;
+  margin: -10px 0 -12px;
   border-radius: 12px;
-  background: #e8eaed;
 }
 
 .places {
@@ -330,16 +417,20 @@
 }
 
 .place {
-  gap: 14px;
-  padding: 12px;
+  gap: 12px;
   display: flex;
-  border-radius: 10px;
+  padding: 12px;
   align-items: center;
   justify-content: space-between;
+  border-bottom: 1px solid #ebebeb;
+}
+
+.places .highlight {
+  border-bottom-color: transparent;
 }
 
 .placeInfo {
-  gap: 3px;
+  gap: 2px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -347,13 +438,14 @@
 
 .placeName {
   font-size: 16px;
-  font-weight: 700;
+  line-height: 24px;
   color: var(--serp-text);
 }
 
-.placeNamePlain {
-  font-size: 16px;
-  font-weight: 700;
+.placeLine {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--serp-grey);
 }
 
 .open {
@@ -361,23 +453,24 @@
 }
 
 .placeActions {
-  gap: 12px;
+  gap: 14px;
   display: flex;
-  font-size: 12px;
-  text-align: center;
-  color: var(--serp-accent);
+  flex: 0 0 auto;
 }
 
+/* Round icon buttons with a label underneath */
 .placeAction {
   gap: 4px;
   display: flex;
+  font-size: 12px;
   align-items: center;
   flex-direction: column;
+  color: var(--serp-accent);
 }
 
 .placeActionIcon {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   display: flex;
   border-radius: 50%;
   align-items: center;
@@ -385,31 +478,32 @@
   border: 1px solid var(--serp-line);
 }
 
-.competitorPlace {
-  gap: 3px;
+/* Full-width pill button under a block (More places, Show more) */
+.morePill {
+  gap: 8px;
+  height: 40px;
   display: flex;
-  padding: 14px 12px;
-  flex-direction: column;
+  font-size: 14px;
+  align-items: center;
+  border-radius: 20px;
+  justify-content: center;
+  color: var(--serp-text);
+  background: var(--serp-chip);
 }
 
-.competitorDivider {
-  border-bottom: 1px solid var(--serp-line);
-}
-
-/* AI answer */
+/* ==========================================================================
+   AI Overview
+   ========================================================================== */
 .aiBox {
-  gap: 14px;
-  padding: 18px;
+  gap: 12px;
   display: flex;
-  border-radius: 16px;
-  background: #f0f4ff;
   flex-direction: column;
 }
 
 .aiHeading {
-  gap: 8px;
+  gap: 10px;
   display: flex;
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 700;
   align-items: center;
   color: var(--serp-text);
@@ -417,65 +511,108 @@
 
 .aiText {
   font-size: 16px;
-  line-height: 1.65;
-  color: var(--serp-text);
+  line-height: 26px;
+  color: var(--serp-body);
 }
 
-.aiMention {
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 6px;
+/* The sentence that names you is highlighted, the way the overview marks the
+   sentence a source backs up */
+.aiMark {
+  padding: 2px 0;
+  border-radius: 4px;
+  background: var(--serp-mark);
   outline: 2px solid var(--primary);
   box-shadow: var(--glow-ring);
+}
+
+.aiSubhead {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 4px;
+  color: var(--serp-body);
 }
 
 .aiList {
   gap: 8px;
   display: flex;
-  font-size: 15px;
-  line-height: 1.5;
-  padding-left: 4px;
+  font-size: 16px;
+  line-height: 24px;
+  padding-left: 22px;
+  list-style: disc;
   flex-direction: column;
-  color: var(--serp-text);
+  color: var(--serp-body);
 }
 
+/* Source cards the overview links to */
 .aiSources {
-  gap: 8px;
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: 2px;
+  gap: 10px;
+  display: grid;
+  margin-top: 4px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .aiSource {
-  font-size: 13px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: #ffffff;
+  gap: 10px;
+  display: flex;
+  padding: 12px;
+  border-radius: 12px;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--serp-chip);
+}
+
+.aiSourceTitle {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--serp-text);
+}
+
+.aiSourceSite {
+  gap: 8px;
+  display: flex;
+  font-size: 12px;
+  align-items: center;
+  color: var(--serp-snippet);
+}
+
+.aiFoot {
+  font-size: 12px;
   color: var(--serp-grey);
 }
 
-.aiSourceOwn {
-  gap: 6px;
-  display: flex;
-  align-items: center;
-  color: var(--serp-text);
-  outline: 2px solid var(--primary);
-}
-
-/* Paid ad */
+/* ==========================================================================
+   Paid ad
+   ========================================================================== */
 .sponsored {
   font-size: 14px;
   font-weight: 700;
+  line-height: 22px;
+  margin-bottom: 6px;
   color: var(--serp-text);
 }
 
 .adLinks {
-  gap: 6px 18px;
+  gap: 4px 20px;
   display: flex;
-  font-size: 14px;
   flex-wrap: wrap;
-  margin-top: 4px;
+  font-size: 14px;
+  margin-top: 8px;
+  line-height: 22px;
   color: var(--serp-link);
+}
+
+/* Phones: one column of sitelinks and source cards */
+@media (max-width: 560px) {
+  .sitelinks,
+  .aiSources {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .searchIcons svg:nth-of-type(2),
+  .searchIcons svg:nth-of-type(3),
+  .searchDivider {
+    display: none;
+  }
 }
 
 /* ==========================================================================

@@ -20,111 +20,187 @@
 }
 
 /* ==========================================================================
-   Lighthouse scores
+   PageSpeed Insights scores (see PageSpeedScores.jsx)
+   Styled after Google's report: white card, Roboto-style labels, monospace
+   numbers, and gauges whose arc fills to the score.
    ========================================================================== */
 .scores {
-  gap: 30px;
+  gap: 26px;
   display: flex;
   align-items: center;
   flex-direction: column;
-  padding: 36px 20px 30px;
+  padding: 0 20px 28px;
   color: #212121;
   background: #ffffff;
   border: 1px solid #dadce0;
   box-shadow: var(--shadow-panel);
   border-radius: var(--radius-large);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Roboto, Arial, Helvetica, sans-serif;
+}
+
+/* Mobile and Desktop switch, like the report's top tabs */
+.devices {
+  gap: 4px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  border-bottom: 1px solid #dadce0;
+}
+
+.deviceTab {
+  gap: 8px;
+  display: flex;
+  font-size: 14px;
+  min-height: 48px;
+  padding: 0 18px;
+  font-weight: 500;
+  color: #5f6368;
+  align-items: center;
+  font-family: inherit;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.deviceTab:hover {
+  color: #202124;
+}
+
+.deviceTab[aria-pressed="true"] {
+  color: #1a73e8;
+  border-bottom-color: #1a73e8;
 }
 
 .gauges {
-  gap: 20px 44px;
+  gap: 22px 36px;
   display: flex;
   flex-wrap: wrap;
+  padding-top: 8px;
   justify-content: center;
 }
 
 .gauge {
-  gap: 10px;
-  width: 110px;
+  gap: 12px;
+  min-width: 104px;
   display: flex;
   text-align: center;
   align-items: center;
   flex-direction: column;
 }
 
-/* A bordered round div with the number centered */
+/* Tinted disc with the number; the arc is drawn by ::before */
 .ring {
-  width: 80px;
-  height: 80px;
+  width: 64px;
+  height: 64px;
   display: flex;
-  font-size: 26px;
+  font-size: 22px;
+  position: relative;
   border-radius: 50%;
   align-items: center;
-  border: 6px solid;
-  box-sizing: border-box;
   justify-content: center;
-  font-family: var(--font-body);
+  color: var(--band-text);
+  font-family: "Roboto Mono", var(--font-code);
+  background: rgba(var(--band-rgb), 0.1);
+}
+
+/* The arc: a conic gradient filled to the score, masked down to a ring.
+   Conic gradients start at the top and run clockwise, like the report's gauges. */
+.ring::before {
+  inset: 0;
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: conic-gradient(var(--band) calc(var(--score) * 1%), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+}
+
+/* Agentic Browsing: a pill with a status dot instead of a gauge, centered in
+   the same 64px row as the rings */
+.agentic {
+  gap: 8px;
+  height: 30px;
+  display: flex;
+  margin: 17px 0;
+  font-size: 15px;
+  padding: 0 16px;
+  align-items: center;
+  border-radius: 999px;
+  color: var(--band-text);
+  background: rgba(var(--band-rgb), 0.12);
+  font-family: "Roboto Mono", var(--font-code);
+}
+
+.agenticDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--band);
 }
 
 .gaugePass {
-  color: var(--lh-pass-text);
-  border-color: var(--lh-pass);
-  background: rgba(var(--lh-pass-rgb), 0.12);
+  --band: var(--lh-pass);
+  --band-rgb: var(--lh-pass-rgb);
+  --band-text: var(--lh-pass-text);
 }
 
 .gaugeAverage {
-  color: var(--lh-average-text);
-  border-color: var(--lh-average);
-  background: rgba(var(--lh-average-rgb), 0.12);
+  --band: var(--lh-average);
+  --band-rgb: var(--lh-average-rgb);
+  --band-text: var(--lh-average-text);
 }
 
 .gaugeFail {
-  color: var(--lh-fail-text);
-  border-color: var(--lh-fail);
-  background: rgba(var(--lh-fail-rgb), 0.12);
+  --band: var(--lh-fail);
+  --band-rgb: var(--lh-fail-rgb);
+  --band-text: var(--lh-fail-text);
 }
 
 .gaugeUnknown {
-  color: #5f6368;
-  border-color: #dadce0;
+  --band: #dadce0;
+  --band-rgb: 218, 220, 224;
+  --band-text: #5f6368;
 }
 
 .gaugeLabel {
-  font-size: 15px;
+  font-size: 14px;
+  white-space: nowrap;
   line-height: 1.3;
-  color: #212121;
+  font-weight: 500;
+  color: #202124;
 }
 
-/* Legend pill */
-/* Always one line, tightened on small phones */
+.rule {
+  width: 100%;
+  height: 1px;
+  background: #e0e0e0;
+}
+
+/* Legend, with the report's shapes: triangle, square, circle */
 .legend {
-  gap: 28px;
+  gap: 24px;
   display: flex;
-  font-size: 14px;
+  font-size: 13px;
   flex-wrap: nowrap;
   white-space: nowrap;
-  padding: 12px 26px;
-  border-radius: 999px;
   justify-content: center;
-  color: #212121;
-  font-family: var(--font-body);
-  border: 1px solid #dadce0;
+  color: #5f6368;
+  font-family: "Roboto Mono", var(--font-code);
 }
 
 .legendItem {
-  gap: 10px;
+  gap: 8px;
   display: flex;
   align-items: center;
 }
 
 .legendSwatch {
-  width: 22px;
-  height: 7px;
-  border-radius: 999px;
+  width: 10px;
+  height: 10px;
 }
 
 .swatchFail {
   background: var(--lh-fail);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 .swatchAverage {
@@ -132,6 +208,7 @@
 }
 
 .swatchPass {
+  border-radius: 50%;
   background: var(--lh-pass);
 }
 
@@ -217,6 +294,13 @@
   .legend {
     gap: 14px;
     font-size: 12px;
-    padding: 10px 14px;
+  }
+
+  .gauges {
+    gap: 20px 12px;
+  }
+
+  .deviceTab {
+    padding: 0 12px;
   }
 }

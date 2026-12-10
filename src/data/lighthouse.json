@@ -1,10 +1,12 @@
 {
-  "measuredAt": "2026-11-11",
-  "preset": "mobile",
-  "scores": {
-    "performance": 92,
-    "accessibility": 100,
-    "bestPractices": 96,
-    "seo": 100
+  "measuredAt": "2026-12-10",
+  "source": "PageSpeed Insights",
+  "mobile": {
+    "scores": { "performance": 99, "accessibility": 96, "bestPractices": 100, "seo": 100 },
+    "agenticBrowsing": { "passed": 2, "total": 2 }
+  },
+  "desktop": {
+    "scores": { "performance": 100, "accessibility": 96, "bestPractices": 100, "seo": 100 },
+    "agenticBrowsing": { "passed": 2, "total": 2 }
   }
 }
