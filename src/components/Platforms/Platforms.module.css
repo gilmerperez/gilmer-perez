@@ -46,10 +46,6 @@
   color: var(--text-muted);
 }
 
-.featured .label {
-  color: var(--primary);
-}
-
 .name {
   font-size: 30px;
 }
