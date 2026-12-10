@@ -33,7 +33,6 @@
 /* Custom Code is the highlighted card. Its pulsing wave glow is the global
    glow-wave class (globals.css). */
 .featured {
-  background: var(--surface);
   border-color: rgba(var(--primary-rgb), 0.35);
 }
 

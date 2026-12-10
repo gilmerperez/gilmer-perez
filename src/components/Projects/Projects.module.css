@@ -54,14 +54,14 @@
   transition: background-color 0.35s ease, box-shadow 0.45s ease, border-color 0.35s ease;
 }
 
-/* The centered card: brightest surface and a deep shadow. The slide around it
-   gets the global glow-wave class for the pulsing border glow. */
+/* The centered card: the same background as the others, with a deep shadow.
+   The slide around it gets the global glow-wave class for the pulsing border glow. */
 .slideActive {
   cursor: default;
 }
 
 .slideActive .card {
-  background: var(--surface-spotlight);
+  background: var(--surface);
   border-color: rgba(var(--primary-rgb), 0.35);
   box-shadow: 0 26px 50px -22px rgba(0, 0, 0, 0.45);
 }
@@ -112,8 +112,8 @@
 
 .cardKind {
   font-size: 12px;
-  color: var(--primary);
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
 }
 
 .cardTitle {

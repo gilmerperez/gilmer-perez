@@ -50,7 +50,6 @@
 .tabActive,
 .tabActive:hover {
   color: var(--text-primary);
-  background: rgba(var(--primary-rgb), 0.1);
   border-color: rgba(var(--primary-rgb), 0.35);
 }
 
