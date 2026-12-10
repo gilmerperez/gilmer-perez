@@ -1,12 +1,9 @@
 import styles from "./Proof.module.css";
 import PageSpeedScores from "./PageSpeedScores";
-import { personSchema } from "../../data/schema";
+import SchemaTranslator from "./SchemaTranslator";
 import SectionHeading from "../SectionHeading/SectionHeading";
 
 function Proof() {
-  // The code panel prints the exact object injected as JSON-LD on this page
-  const schemaCode = JSON.stringify(personSchema, null, 2);
-
   return (
     <section id="proof" className={styles.section} aria-labelledby="proof-title">
       <SectionHeading eyebrow="05 / PROOF" title="This Site Does What I Sell" titleId="proof-title">
@@ -26,29 +23,14 @@ function Proof() {
             and AI assistants read it to understand who a page is about and what they do. It is how a business gets its
             star ratings, hours, and prices to show up right in the search results.
           </p>
-          <div className={styles.keys}>
-            <span>
-              <span className={styles.key}>&quot;@type&quot;: &quot;Person&quot;</span> tells them this page is about a
-              person.
-            </span>
-            <span>
-              <span className={styles.key}>&quot;jobTitle&quot;</span> tells them what I do.
-            </span>
-            <span>
-              <span className={styles.key}>&quot;knowsAbout&quot;</span> tells them which topics to connect me with.
-            </span>
-          </div>
           <p className={styles.note}>
-            The code shown here is the actual schema running on this page. I set this up for every site I work on.
+            The code shown here is the actual schema running on this page. I set this up for every site I work on. Flip
+            the switch to see what search engines take from it.
           </p>
         </div>
 
-        <div className={styles.codePanel}>
-          <div className={styles.codeHeader}>application/ld+json</div>
-          <pre className={styles.code} tabIndex={0} aria-label="Person schema for this page">
-            {schemaCode}
-          </pre>
-        </div>
+        <SchemaTranslator />
+
       </div>
     </section>
   );

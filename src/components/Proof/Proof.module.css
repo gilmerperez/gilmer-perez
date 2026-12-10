@@ -240,34 +240,16 @@
   color: var(--text-secondary);
 }
 
-.keys {
-  gap: 10px;
-  display: flex;
-  font-size: 15px;
-  line-height: 1.5;
-  flex-direction: column;
-  color: var(--text-secondary);
-}
-
-.key {
-  font-size: 14px;
-  color: var(--primary);
-  font-family: var(--font-code);
-}
-
 .note {
   font-size: 14px;
   line-height: 1.5;
   color: var(--text-muted);
 }
 
-/* Code panel */
-.codePanel {
-  min-width: 0;
-  overflow: hidden;
-  background: var(--surface);
-  border-radius: var(--radius-large);
-  border: 1px solid var(--border-faint);
+/* Schema switch panel (see SchemaTranslator.jsx). The switch, wipe and scan
+   line come from the Reporting section; each view sets its own padding. */
+.schemaPanel .schemaLayer {
+  padding: 0;
 }
 
 .codeHeader {
@@ -288,6 +270,151 @@
   overflow-wrap: anywhere;
   color: var(--text-secondary);
   font-family: var(--font-code);
+}
+
+/* What it means: a summary card, then one row per schema key */
+.meaning {
+  gap: 26px;
+  display: flex;
+  padding: 28px;
+  flex-direction: column;
+}
+
+.meaningHead {
+  gap: 20px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.meaningPhoto {
+  flex: 0 0 auto;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  box-shadow: var(--glow-accent);
+}
+
+.meaningIntro {
+  gap: 6px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.meaningName {
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.meaningRole {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+
+.meaningDescription {
+  font-size: 15px;
+  max-width: 680px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.meaningRows {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-faint);
+}
+
+.meaningRow {
+  gap: 8px 28px;
+  display: grid;
+  padding: 16px 0;
+  align-items: baseline;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  border-bottom: 1px solid var(--border-faint);
+}
+
+.meaningLabel {
+  gap: 4px;
+  display: flex;
+  font-size: 15px;
+  flex-direction: column;
+  color: var(--text-primary);
+}
+
+/* The JSON key each row was read from */
+.meaningKey {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-code);
+}
+
+.meaningValue {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.meaningChips {
+  gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.meaningChip {
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: var(--text-primary);
+  border: 1px solid var(--primary);
+}
+
+.meaningLinks {
+  gap: 4px 18px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.meaningLinks a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+
+/* After a switch the readout builds itself, like the report's owner view */
+.meaningEnter .meaningHead,
+.meaningEnter .meaningRow {
+  animation: meaningRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.3s + var(--i, 0) * 0.06s);
+}
+
+@keyframes meaningRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Phones: label above value, photo above the intro */
+@media (max-width: 640px) {
+  .meaning {
+    padding: 22px;
+  }
+
+  .meaningHead {
+    flex-direction: column;
+  }
+
+  .meaningRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 480px) {
